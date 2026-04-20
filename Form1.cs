@@ -1,7 +1,5 @@
 using System;
-using System.Drawing;
 using System.Windows.Forms;
-using System.Drawing.Drawing2D;
 
 namespace gym_mangment_system
 {
@@ -10,6 +8,21 @@ namespace gym_mangment_system
         public Form1()
         {
             InitializeComponent();
+            ApplyVisualStyles();
+        }
+
+        private void ApplyVisualStyles()
+        {
+            UiTheme.ApplyFormStyle(this);
+            UiTheme.StyleCard(mainPanel, 36);
+            UiTheme.StyleCard(pnlHeroStats, 20, true);
+            UiTheme.StyleTextBox(txtUser);
+            UiTheme.StyleTextBox(txtPass);
+            UiTheme.StylePrimaryButton(btnLogin);
+            UiTheme.StyleSecondaryButton(btnExit);
+            lnkForgot.LinkColor = UiTheme.Accent;
+            lnkForgot.ActiveLinkColor = UiTheme.Accent;
+            lnkForgot.VisitedLinkColor = UiTheme.Accent;
         }
 
         private void BtnExit_Click(object sender, EventArgs e)
@@ -19,11 +32,10 @@ namespace gym_mangment_system
 
         private void BtnLogin_Click(object sender, EventArgs e)
         {
-            // Mock Login -> Open Dashboard Form
             DashboardForm dashboard = new DashboardForm();
-            this.Hide();
-            dashboard.ShowDialog();
-            this.Close(); // Close the application after the dashboard gets closed
+            Hide();
+            dashboard.ShowDialog(this);
+            Close();
         }
     }
 }
